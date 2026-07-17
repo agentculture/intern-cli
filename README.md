@@ -19,12 +19,16 @@ A small, embeddable agent that wraps the Bonsai 1-bit / ternary small language m
 ```bash
 uv sync
 uv run pytest -n auto                 # run the test suite
-uv run intern-cli whoami  # identity from culture.yaml
-uv run intern-cli learn   # self-teaching prompt (add --json)
+uv run intern whoami                  # identity from culture.yaml
+uv run intern learn                   # self-teaching prompt (add --json)
 uv run teken cli doctor . --strict    # the agent-first rubric gate CI runs
 ```
 
 ## CLI
+
+The installed console command is **`intern`** (the `intern-cli` name is the
+distribution/PyPI name; the import package is `intern`). Invoke verbs as
+`intern <verb>` — e.g. `uv run intern whoami`.
 
 | Verb | What it does |
 |------|--------------|
@@ -41,11 +45,12 @@ error, `3+` reserved.
 
 ## Make it your own
 
-1. Rename the package `intern/` and the `intern-cli`
-   CLI/dist name throughout `pyproject.toml`, the package, `tests/`,
-   `sonar-project.properties`, and this `README.md`. The name is hard-coded in
-   ~100 places, so list every occurrence first — see the `git grep` discovery
-   command in [`CLAUDE.md`](CLAUDE.md), the authoritative rename procedure.
+1. Rename the import package `intern/`, the `intern` console command
+   (`[project.scripts]`), and the `intern-cli` dist name throughout
+   `pyproject.toml`, the package, `tests/`, `sonar-project.properties`, and this
+   `README.md`. The names are hard-coded in ~100 places across three forms, so
+   list every occurrence first — see the `git grep` discovery command in
+   [`CLAUDE.md`](CLAUDE.md), the authoritative rename procedure.
 2. Edit `culture.yaml` with your `suffix` and `backend`.
 3. Rewrite `CLAUDE.md` for your agent and run `/init`.
 4. Re-vendor only the skills you need from guildmaster (see

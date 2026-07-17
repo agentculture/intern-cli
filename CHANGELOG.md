@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/). This project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-07-18
+
+### Changed
+
+- Replaced the seed-placeholder `CLAUDE.md` with a full runtime guide (via `/init`): documents the three-form name split (dist `intern-cli` / package `intern` / console command `intern`), the CLI dispatch + `register()` pattern, the agent-first output contract, the `culture.yaml`/`doctor` identity model, and the version-bump/PR/skill-vendoring conventions.
+
+### Fixed
+
+- README Quickstart invoked the CLI as `intern-cli whoami`/`intern-cli learn`, but the installed console command is `intern` (dist name `intern-cli` is the PyPI/distribution name only) — those examples failed. Corrected them and added a note clarifying the command vs. dist vs. import-package names; also fixed the rename step to reflect all three forms.
+
 ## [0.4.0] - 2026-06-23
 
 ### Added
