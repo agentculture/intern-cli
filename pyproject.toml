@@ -1,6 +1,6 @@
 [project]
 name = "intern-cli"
-version = "0.4.0"
+version = "0.4.1"
 description = "A small, embeddable agent that wraps the Bonsai 1-bit / ternary small language model — a lightweight 'intern' you drop into any project as a Small-mode harness component for cheap local inference."
 readme = "README.md"
 license = "Apache-2.0"
